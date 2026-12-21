@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romero Service · Caso de estudio</title>
+<meta name="description" content="Landing de Romero Service: +50% de conversión con una experiencia web simple.">
+<link rel="canonical" href="https://martingioia.com/casos/romero-service/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Romero Service · Caso de estudio">
+<meta property="og:description" content="Landing de Romero Service: +50% de conversión con una experiencia web simple.">
+<meta property="og:url" content="https://martingioia.com/casos/romero-service/">
+<meta property="og:image" content="https://martingioia.com/casos/romero-service/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Poppins:wght@100;200;300;400;500;600&family=Geist+Mono&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style is:inline>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fafafa,#11151b);--title:light-dark(#32404f,#e6ebf1);--ink:light-dark(#32404f,#dfe5ec);--body:light-dark(#747d8e,#9aa4b4);
+  --muted:light-dark(#a6a6a6,#6f7785);--meta:light-dark(#858fa4,#8b95a8);--accent:light-dark(#5192e6,#79adf0);
+  --card:light-dark(#ffffff,#181d25);--line:light-dark(#eeedf4,#262c36);--tint:light-dark(#eef3fb,#17202c);
+  --head:"Libre Baskerville",Georgia,serif;--head-w:400;--head-ls:-0.02em;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);font-weight:var(--head-w);letter-spacing:var(--head-ls);margin:0;color:var(--title)}
+p{margin:0}
+.eyebrow{font:500 14px/1.4 var(--sans);letter-spacing:-0.01em;color:var(--muted)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Imágenes reales en mockups */
+.cover16.rimg{padding:0}.cover16.rimg img{display:block;width:100%;height:100%;object-fit:cover}
+.sq.rimg{aspect-ratio:auto;overflow:visible;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sq.rimg img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line)}
+.sq.rimg figcaption{font-size:13px;line-height:1.5;color:var(--meta)}
+
+/* Sistema visual animado */
+.rkf{margin:0;display:flex;flex-direction:column;gap:12px}
+.rkf figcaption{font-size:13px;line-height:1.5;color:var(--meta)}
+.rkw{container-type:inline-size}
+.rk{position:relative;aspect-ratio:16/11;background:#FAF3EB;border:1px solid var(--line);padding:4cqw;display:grid;grid-template-rows:24fr 30fr 28fr;gap:3cqw;overflow:hidden;font-family:Poppins,var(--sans);letter-spacing:0}
+.rk-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.rk-sw{position:relative;border-radius:1.4cqw;overflow:hidden;padding:1.8cqw;display:flex;flex-direction:column;justify-content:space-between;color:var(--t)}
+.rk-f{position:absolute;inset:0;background:var(--c);transform-origin:50% 100%}
+.rk-sw:nth-child(2) .rk-f{box-shadow:inset 0 0 0 1px #e6dccf}
+.rk-h,.rk-sw b{position:relative}.rk-h{font-size:1.5cqw;opacity:.85}.rk-sw b{font-size:2.3cqw;font-weight:600}
+.rk-type{display:grid;grid-template-columns:62fr 38fr;gap:2cqw}
+.rk-t1,.rk-t2{background:#fff;border-radius:1.4cqw;padding:2.2cqw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.rk-t1 img{width:88%;height:auto;transform-origin:0 100%}
+.rk-t1 span,.rk-t2 span{font-size:1.5cqw;color:#8a8a8a}
+.rk-aa{font-size:9cqw!important;line-height:1;font-weight:600;color:#191919!important}
+.rk-cmp{display:grid;grid-template-columns:44fr 20fr 24fr 10fr;gap:2cqw;align-items:center;background:#fff;border-radius:1.4cqw;padding:2.2cqw}
+.rk-trust{width:100%;height:auto;display:block}
+.rk-checks{display:grid;grid-template-columns:auto 1fr;gap:.9cqw 1cqw;align-items:center}
+.rk-checks img{width:2.6cqw;height:2.6cqw}
+.rk-checks i{height:.8cqw;border-radius:1cqw;background:#ece6de}
+.rk-checks i:nth-of-type(2){width:75%}.rk-checks i:nth-of-type(3){width:85%}
+.rk-btns{display:flex;flex-direction:column;gap:1cqw}
+.rk-btns img{width:100%;height:auto;display:block}
+@media (max-width:560px){.rk-btns img{width:auto;max-width:62%;height:10cqw}}
+.rk-wa{position:relative;display:grid;place-items:center}
+.rk-wa img{width:100%;max-width:6cqw;height:auto;position:relative}
+.rk-wa::before{content:"";position:absolute;width:6cqw;height:6cqw;border-radius:50%;background:#18DD14;opacity:0}
+
+.js .rk-sw .rk-f{transform:scaleY(0)}
+.js .rk-h,.js .rk-sw b{opacity:0;transform:translateY(1cqw)}
+.js .rk-t1,.js .rk-t2,.js .rk-cmp{opacity:0;transform:translateY(2.5cqw)}
+.js .rk-t1 img{clip-path:inset(0 100% 0 0)}
+.js .rk-aa{font-weight:100}
+.js .rk-c{opacity:0;transform:translateY(1.5cqw) scale(.94)}
+.rk.play .rk-f{animation:rk-fill .8s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(.15s + var(--d) * .12s)}
+.rk.play .rk-h,.rk.play .rk-sw b{animation:rk-up .6s var(--ease) both;animation-delay:calc(.65s + var(--d) * .12s)}
+.rk.play .rk-t1{animation:rk-up .7s var(--ease) both .9s}.rk.play .rk-t2{animation:rk-up .7s var(--ease) both 1.05s}
+.rk.play .rk-t1 img{animation:rk-wipe 1s cubic-bezier(.7,0,.2,1) both 1.25s}
+.rk.play .rk-aa{animation:rk-w 1.2s cubic-bezier(.2,.7,.2,1) both 1.3s}
+.rk.play .rk-cmp{animation:rk-up .7s var(--ease) both 1.9s}
+.rk.play .rk-c{animation:rk-pop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(2.15s + var(--d) * .12s)}
+.rk.play .rk-wa::before{animation:rk-ring 1.6s ease-out 2.9s 2}
+@keyframes rk-fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rk-up{from{opacity:0;transform:translateY(2.5cqw)}to{opacity:1;transform:none}}
+@keyframes rk-wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes rk-w{from{font-weight:100}to{font-weight:600}}
+@keyframes rk-pop{from{opacity:0;transform:translateY(1.5cqw) scale(.94)}to{opacity:1;transform:none}}
+@keyframes rk-ring{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@media (prefers-reduced-motion:reduce){.rk *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}.rk-aa{font-weight:600!important}}
+@media (max-width:560px){.rk{aspect-ratio:auto;grid-template-rows:auto}.rk-pal{grid-template-columns:repeat(2,1fr)}.rk-sw{min-height:18cqw}.rk-type,.rk-cmp{grid-template-columns:1fr}.rk-sw b{font-size:4cqw}.rk-h,.rk-t1 span,.rk-t2 span{font-size:3cqw}.rk-checks img{width:5cqw;height:5cqw}.rk-wa img{max-width:12cqw}.rk-wa::before{width:12cqw;height:12cqw}}
+</style>
+</head>
+<body>
+
+<style is:inline>
+.page{display:grid;grid-template-columns:minmax(150px,1fr) min(880px,max(50vw,560px)) minmax(150px,1fr);column-gap:24px;padding:120px 0 80px}
+main{grid-column:2;grid-row:1}
+.toc{grid-column:1;grid-row:1;position:sticky;top:120px;align-self:start;padding-left:20px;margin-top:8px}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:300;line-height:1.5;letter-spacing:-0.02em}
+.toc a{display:flex;align-items:center;gap:10px;color:var(--meta);text-decoration:none;transition:color .25s}
+.toc a::before{content:"";width:2px;height:14px;border-radius:1px;flex:none;background:transparent;transition:background .25s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--accent)}
+.toc a.on::before{background:var(--accent)}
+@media (max-width:1000px){
+  .page{grid-template-columns:minmax(0,1fr);width:min(720px,100% - 48px);margin:0 auto;padding-top:104px}
+  .toc{grid-column:1;grid-row:1;top:48px;z-index:5;margin:0 -24px 40px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc ul{flex-direction:row;gap:24px;width:max-content}
+  .toc li{flex:none}
+  .toc a{padding:14px 0;white-space:nowrap}
+  .toc a::before{display:none}
+  .toc a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+  main{grid-column:1;grid-row:2}
+}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+main{display:flex;flex-direction:column;gap:64px;min-width:0}
+.crumb a{color:inherit;text-decoration:none;transition:color .2s}
+.crumb a:hover{color:var(--ink)}
+.shot{margin:0;display:flex;flex-direction:column;gap:12px}
+.shot img{display:block;width:100%;height:auto;border-radius:0;border:1px solid var(--line);background:var(--card)}
+.shot figcaption{font-size:13px;color:var(--meta)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:700px){.page{padding:88px 0 64px}main{gap:44px}.pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hero h1{font-size:28px!important}.sec h2{font-size:24px!important}.decs{gap:56px!important}.card{padding:20px!important}}
+</style>
+<style is:inline>
+.pb{position:fixed;inset:0 0 auto;z-index:50;height:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(20px,3vw,46px);background:light-dark(rgb(250 250 250/.9),rgb(17 21 27/.9));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-size:14px;letter-spacing:-0.02em}
+.pb a{color:var(--meta);text-decoration:none}
+.pb .l{display:flex;align-items:center;gap:14px;color:var(--meta)}
+.pb .l .lgo{color:var(--title)}
+.pb .l svg{display:block;height:16px;width:auto}
+.pb .l .sep{width:1px;height:16px;background:var(--line)}
+.pb .l .lgo,.pb .l .sep{display:none}
+/* Sin palabras sueltas al final de línea */
+p,li,dd,figcaption{text-wrap:pretty}
+/* Palabras clave: mismo peso, color de título */
+strong{font-weight:inherit;color:var(--title)}
+h1,h2,h3{text-wrap:balance}
+.pb .l b{font-weight:500;color:var(--ink)}
+.pb .r a{color:var(--ink)}
+.pb .r a span.n{color:var(--accent)}
+.pb .line{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.roll{display:inline-block;overflow:hidden;height:1.4em;line-height:1.4;vertical-align:bottom}
+.roll>span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.roll>span::after{content:attr(data-t);display:block}
+a:hover>.roll>span,a:focus-visible>.roll>span{transform:translateY(-50%)}
+.pb a.back,.pb a.fwd{display:inline-flex;align-items:center;gap:9px}
+.pb a.back::before,.pb a.fwd::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 0 1.5px 1.5px;flex:none;transition:transform .35s var(--ease)}
+.pb a.back::before{transform:rotate(45deg)}
+.pb a.fwd::after{transform:rotate(-135deg)}
+.pb a.back:hover::before{transform:translateX(-3px) rotate(45deg)}
+.pb a.fwd:hover::after{transform:translateX(3px) rotate(-135deg)}
+@media (max-width:1000px){.pb{padding:0 24px}.toc{display:none!important}}
+@media (max-width:560px){.pb{font-size:13px}.pb .l b,.pb .l .slash,.pb .l .lgo,.pb .l .sep{display:none}}
+</style>
+<header class="pb" aria-label="Navegación">
+  <div class="l"><a class="lgo" href="/" aria-label="Martín Gioia Navarro, inicio"><svg viewBox="-2 -2 516 128" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M410.32 21.26C406.17 24.46 398.42 30.35 396.27 30.35C391.75 30.35 389.98 27.11 389.98 24.22C389.98 20.39 409.74 -0.67 412.76 -0.67C419.49 -0.67 423.04 3.08 423.04 8.67C423.04 11.83 418.14 15.24 410.32 21.26ZM64.47 79.02C74.04 70.07 84.35 54.45 95.40 54.45C99.64 54.45 107.01 57.51 107.01 67.53C107.01 70.05 105.41 79.42 104.42 82.89C118.78 69.45 123.97 60.87 133.73 60.87C139.11 60.87 145.44 64.94 145.44 73.23C145.44 81.93 141.93 89.67 141.39 101.04C165.85 89.31 176.75 52.93 203.67 52.93C211.41 52.93 218.67 60.02 218.67 67.58C218.67 71.38 216.04 76.37 216.04 76.37C216.04 76.40 218.00 80.12 218.00 81.75C218.00 85.49 213.95 90.54 214.82 101.27C224.73 97.74 231.53 86.22 237.65 77.81C245.62 66.86 244.18 60.83 261.02 60.83C268.20 60.83 279.13 64.27 279.13 75.02C279.13 80.33 274.66 88.51 273.24 97.91C288.51 93.00 314.99 65.86 316.98 48.89C302.60 48.40 284.28 53.78 272.49 53.78C272.49 53.78 267.53 47.23 267.53 44.64C267.53 37.66 283.48 37.97 293.22 36.12C302.78 34.31 313.21 34.31 322.91 32.70C328.21 18.18 334.85 5.28 342.43 5.28C350.74 5.28 352.97 12.27 352.97 14.41C352.97 18.37 348.37 29.35 347.14 31.91C374.88 34.43 379.65 32.26 411.86 40.38C410.47 42.91 405.80 52.16 405.14 53.59C383.53 48.92 370.01 47.67 339.66 47.67C336.88 47.67 321.92 77.64 321.92 96.48C321.92 97.56 322.79 101.59 325.51 101.59C331.45 101.59 340.53 92.54 349.95 82.38C366.87 64.14 366.80 55.98 375.22 55.98C377.37 55.98 383.11 59.27 383.11 64.09C383.11 69.80 367.64 88.64 371.66 102.01C394.06 95.85 417.93 56.39 430.26 56.39C432.52 56.39 441.03 57.87 441.03 67.19C441.03 69.05 436.90 78.94 434.98 84.98C443.87 78.89 452.02 68.96 462.40 68.96C470.68 68.96 475.99 75.18 475.99 81.67C475.99 92.41 475.99 88.76 474.66 98.28C486.50 95.34 495.04 92.60 507.95 93.03C508.77 96.69 510.91 104.53 511.78 108.04C490.17 107.57 482.30 114.98 472.64 114.98C464.94 114.98 458.72 110.06 458.72 100.49C458.72 100.36 459.27 89.08 459.16 86.97C445.86 95.61 430.65 109.97 425.58 109.97C419.63 109.97 414.15 106.40 414.15 98.54C414.15 98.54 416.70 88.59 416.87 86.72C403.49 100.35 386.11 117.74 371.49 117.74C358.43 117.74 355.66 107.29 354.13 100.37C345.45 109.35 333.65 119.03 323.18 119.03C309.33 119.03 304.90 108.48 304.78 95.51C295.13 103.66 283.76 114.14 271.14 114.14C262.26 114.14 256.66 108.09 256.66 99.97C256.66 91.73 259.82 85.72 262.89 77.26C250.88 79.85 262.98 71.75 240.29 100.77C235.01 107.51 224.48 117.57 215.05 117.57C204.81 117.57 200.70 110.72 198.37 103.49C189.80 110.33 182.79 117.11 173.18 117.11C163.75 117.11 161.97 110.11 159.40 108.01C154.14 112.15 147.23 117.62 139.47 117.62C130.32 117.62 124.96 111.04 124.96 101.07C124.96 94.54 127.09 88.20 127.70 81.82C112.14 96.38 103.48 108.16 96.27 108.16C88.70 108.16 85.95 102.79 85.95 97.73C85.95 88.94 88.20 83.91 88.72 76.59C72.26 92.31 61.19 109.58 54.12 109.58C51.75 109.58 43.58 108.90 43.58 98.97C43.58 90.67 48.79 72.68 50.66 60.48C35.06 77.51 21.73 106.09 13.87 124.56C5.49 123.43 0.03 118.99 0.03 116.85C0.03 105.14 37.08 37.32 55.59 37.32C63.25 37.32 69.02 41.96 69.02 52.66C69.02 58.05 65.98 71.47 64.47 79.02ZM201.31 77.96C201.31 77.38 201.07 70.51 200.45 70.66C191.13 74.62 176.44 90.44 175.26 100.54C186.38 96.08 198.03 82.12 201.31 77.96Z"/></svg></a><span class="sep" aria-hidden="true"></span><a class="rl back" href="/">Home</a><span class="slash" aria-hidden="true">/</span><b>Romero Service · Landing page</b></div>
+  <div class="r"><a class="rl fwd" href="/casos/mypocket/">Siguiente: myPocket</a></div>
+  <span class="line" aria-hidden="true"></span>
+</header>
+<div class="page">
+<nav class="toc" aria-label="Secciones del caso"><ul><li><a href="#overview">Overview</a></li><li><a href="#problema">Problema</a></li><li><a href="#rol">Mi rol</a></li><li><a href="#decisiones">Decisiones</a></li><li><a href="#visual">Sistema visual</a></li><li><a href="#resultado">Resultado</a></li><li><a href="#aprendizajes">Aprendizajes</a></li></ul></nav>
+<main id="top">
+<style is:inline>
+/* Landing ilustrativa (marca inventada en tonos neutros) */
+.site{--sb:#1c3a5e;--sg:#25b466;--so:#f2f5f9;container-type:inline-size;background:#fff;color:#1f2a37;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--sans);box-shadow:0 1px 2px rgb(16 24 40/.04),0 12px 32px -12px rgb(16 24 40/.14)}
+.site .chrome{display:flex;gap:.8cqw;padding:1.4cqw 1.8cqw;background:#f1f3f6;border-bottom:1px solid #e6e9ef}
+.site .chrome i{width:1.2cqw;height:1.2cqw;border-radius:50%;background:#d5dae2}
+.site .nv{display:flex;align-items:center;justify-content:space-between;padding:2.2cqw 4cqw;font-size:1.5cqw}
+.site .brand{display:flex;align-items:center;gap:1cqw;font-weight:700;font-size:1.9cqw;color:var(--sb)}
+.site .brand b{width:2.6cqw;height:2.6cqw;border-radius:.7cqw;background:var(--sb)}
+.site .links{display:flex;gap:2.6cqw;color:#5b6676}
+.site .wa{display:inline-flex;align-items:center;gap:.8cqw;background:var(--sg);color:#fff;border-radius:99px;padding:1cqw 2cqw;font-weight:600;white-space:nowrap}
+.site .wa::before{content:"";width:1.4cqw;height:1.4cqw;border-radius:50%;border:.25cqw solid #fff}
+.site .hr{display:grid;grid-template-columns:1.1fr 1fr;gap:4cqw;padding:4cqw;align-items:center;background:var(--so)}
+.site .hr h4{margin:0 0 1.6cqw;font-size:4.2cqw;line-height:1.08;letter-spacing:-.03em;color:var(--sb)}
+.site .hr p{font-size:1.6cqw;color:#5b6676;margin-bottom:2.4cqw}
+.site .hr .wa{font-size:1.7cqw;padding:1.4cqw 2.6cqw}
+.site .pic{aspect-ratio:4/3;border-radius:1.6cqw;background:linear-gradient(135deg,#c9d8ea,#8fb0d6 55%,#1c3a5e);position:relative}
+.site .pic::after{content:"";position:absolute;inset:auto 8% 8% auto;width:30%;aspect-ratio:1;border-radius:1.2cqw;background:#fff;opacity:.85}
+.site .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;padding:4cqw}
+.site .sv div{border:1px solid #e6e9ef;border-radius:1.4cqw;padding:2.4cqw;font-size:1.6cqw;font-weight:600;color:var(--sb);display:flex;flex-direction:column;gap:1cqw}
+.site .sv div::before{content:"";width:4cqw;height:4cqw;border-radius:1cqw;background:#e3ecf7}
+.site .sv small{font-weight:400;color:#7a8594;font-size:1.3cqw}
+.site .ln{display:block;height:1cqw;border-radius:1cqw;background:#e3e7ee}
+.site .tr{padding:4cqw;display:flex;flex-direction:column;gap:3cqw}
+.site .attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.site .attrs div{display:flex;gap:1.4cqw;align-items:center;font-size:1.6cqw;font-weight:600;color:var(--sb)}
+.site .attrs div::before{content:"✓";flex:none;width:3.6cqw;height:3.6cqw;border-radius:50%;background:#e3f5eb;color:var(--sg);display:grid;place-items:center;font-size:1.8cqw}
+.site .tst{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.site .tst div{background:var(--so);border-radius:1.4cqw;padding:2.4cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.site .tst .st{color:#f4b400;font-size:1.6cqw;letter-spacing:.3cqw}
+.site .tst .who{display:flex;align-items:center;gap:1cqw;margin-top:.6cqw}
+.site .tst .who::before{content:"";width:3cqw;height:3cqw;border-radius:50%;background:#cfd8e3}
+/* teléfono */
+.phone{container-type:inline-size;width:100%;max-width:240px;aspect-ratio:9/19;border-radius:32px;background:#0f1722;padding:8px;box-shadow:0 18px 40px -18px rgb(16 24 40/.35);margin-inline:auto}
+.phone .scr{--sb:#1c3a5e;--sg:#25b466;position:relative;height:100%;border-radius:25px;overflow:hidden;background:#fff;color:#1f2a37;font-family:var(--sans);display:flex;flex-direction:column}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;padding:8cqw 6cqw 4cqw;font-weight:700;font-size:5.4cqw;color:var(--sb)}
+.phone .bar i{width:7cqw;height:1.2cqw;background:var(--sb);border-radius:1cqw;box-shadow:0 2.2cqw 0 var(--sb),0 -2.2cqw 0 var(--sb)}
+.phone .ph{background:#f2f5f9;padding:7cqw 6cqw;display:flex;flex-direction:column;gap:3.4cqw}
+.phone .ph h5{margin:0;font-size:9cqw;line-height:1.05;letter-spacing:-.03em;color:var(--sb)}
+.phone .ln{display:block;height:2.4cqw;border-radius:2cqw;background:#dfe4ec}
+.phone .cta{background:var(--sg);color:#fff;border-radius:99px;padding:3.6cqw;text-align:center;font-weight:600;font-size:4.6cqw}
+.phone .blk{padding:6cqw;display:flex;flex-direction:column;gap:3cqw}
+.phone .tile{border:1px solid #e6e9ef;border-radius:4cqw;padding:4cqw;display:flex;gap:3cqw;align-items:center;font-size:4.4cqw;font-weight:600;color:var(--sb)}
+.phone .tile::before{content:"";flex:none;width:10cqw;height:10cqw;border-radius:3cqw;background:#e3ecf7}
+.phone .fab{position:absolute;right:6cqw;bottom:6cqw;width:15cqw;height:15cqw;border-radius:50%;background:var(--sg);box-shadow:0 2cqw 5cqw rgb(0 0 0/.25);display:grid;place-items:center}
+.phone .fab::before{content:"";width:6cqw;height:6cqw;border-radius:50%;border:1.2cqw solid #fff}
+
+</style>
+<style is:inline>
+.hero{display:flex;flex-direction:column;gap:32px}
+.hero .crumb{font-size:14px;color:var(--meta)}
+.hero h1{font-size:clamp(34px,5.5vw,48px);line-height:1.12;margin:16px 0}
+.hero .lead{font-size:18px;line-height:1.5;color:var(--ink);max-width:62ch}
+.visual{margin:0;display:flex;flex-direction:column;gap:12px}
+.visual figcaption{font-size:13px;color:var(--meta)}
+.stage{background:var(--tint);border-radius:16px;padding:clamp(16px,5%,48px);overflow:hidden}
+.rcover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.32fr);gap:clamp(16px,4%,40px);align-items:end}
+@media (max-width:600px){.rcover{grid-template-columns:minmax(0,1fr)}.rcover .phone{display:none}}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:0}
+.meta dd{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+.meta .todo{color:var(--accent)}
+@media (max-width:600px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style is:inline>
+.decs{display:flex;flex-direction:column;gap:80px}
+.dec{display:flex;flex-direction:column;gap:16px}
+.dec .eyebrow{color:var(--accent)}
+.dec h3{font-size:24px;line-height:1.3}
+.wa-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,4%,40px);align-items:center}
+.wa-stage .phone:nth-child(2){transform:translateY(-20px)}
+@media (max-width:600px){.wa-stage{grid-template-columns:minmax(0,1fr)}.wa-stage .phone:not(:nth-child(2)){display:none}.wa-stage .phone:nth-child(2){transform:none}}
+</style>
+<style is:inline>
+.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.spec h3{font:600 16px/1.5 var(--sans);letter-spacing:-0.02em;color:var(--accent)}
+.spec p{color:var(--ink)}
+.spec .type{font:600 40px/1 var(--sans);letter-spacing:-.03em;color:#1c3a5e}
+.spec .sw{display:flex;gap:8px}
+.spec .sw i{flex:1;height:44px;border-radius:10px;border:1px solid var(--line)}
+@media (max-width:600px){.vis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style is:inline>
+.stat{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:24px 40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,5%,48px)}
+.stat .num{font:600 clamp(64px,12vw,120px)/1 var(--sans);letter-spacing:-.04em;color:var(--accent)}
+.stat strong{display:block;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.stat p{color:var(--body)}
+@media (max-width:600px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style is:inline>
+.quote{font:var(--head-w) clamp(22px,3vw,28px)/1.35 var(--head);letter-spacing:var(--head-ls);color:var(--title);border-left:2px solid var(--accent);padding-left:20px;margin:8px 0 0;max-width:40ch}
+</style>
+<style is:inline>
+.hero{display:flex;flex-direction:column;gap:32px}
+.hero .crumb{font-size:14px;color:var(--meta)}
+.hero h1{font-size:32px;line-height:1.2;margin:16px 0}
+.hero .lead{font-size:16px;line-height:1.6;color:var(--body);max-width:68ch}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:0}
+.meta dd{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--ink)}
+@media (max-width:600px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style is:inline>
+.dark{background:#0f0f10;border-radius:0;display:grid;place-items:center;padding:clamp(16px,4%,40px);overflow:hidden}
+.dark img{border:0;border-radius:0;max-height:560px;width:auto;max-width:100%}
+.hero .cover .dark{aspect-ratio:16/9;padding:clamp(12px,3%,32px);grid-template-rows:minmax(0,1fr)}
+.hero .cover .dark img{height:100%;max-height:100%;width:auto;object-fit:contain}
+</style>
+<style is:inline>
+.steps{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.stage{border-radius:0!important}
+.ui,.site{border-radius:0!important}
+.cover16{aspect-ratio:16/9;background:var(--tint);display:grid;place-items:center;overflow:hidden;padding:clamp(16px,5%,48px)}
+.cover16>*{width:100%}
+.cover16.img{padding:0}.cover16.img img{width:100%;height:100%;object-fit:cover;display:block;border:0}
+.sq.mk{background:var(--tint);display:grid;place-items:center;padding:clamp(14px,5%,32px);overflow:visible}
+.sq.mk>*{width:100%}
+.sq .stage{background:none!important;padding:0!important;border-radius:0!important}
+.sq.ct{background:var(--card)}
+.sq.ct img{object-fit:contain}
+</style>
+<header class="hero">
+  <div>
+    <h1 class="rv" style="--i:1">Una landing pensada para convertir: más del 50% de conversión</h1>
+    <p class="lead rv" style="--i:2">Diseño desde cero de la landing de Romero Service, una empresa de gas, plomería y destapaciones, para darle presencia digital a un rubro tradicional y <strong>abrir un nuevo canal de clientes</strong>.</p>
+  </div>
+  <figure class="shot cover rv" style="--i:3"><div class="cover16 rimg"><img src="img/portada.jpg?v=2" width="2400" height="1350" alt="Landing de Romero Service en un navegador: hero con el título Servicios integrales y el botón de WhatsApp"></div><figcaption>La landing de Romero Service: el rubro, la propuesta y el contacto por WhatsApp desde el primer pantallazo.</figcaption></figure>
+  <dl class="meta">
+    <div class="rv" style="--i:4"><dt class="eyebrow">Rol</dt><dd class="todo">Por completar</dd></div>
+    <div class="rv" style="--i:5"><dt class="eyebrow">Cliente</dt><dd>Romero Service</dd></div>
+    <div class="rv" style="--i:6"><dt class="eyebrow">Alcance</dt><dd>Relevamiento, benchmarking, diseño, SEO/SEM</dd></div>
+    <div class="rv" style="--i:7"><dt class="eyebrow">Año</dt><dd class="todo">Por completar</dd></div>
+  </dl>
+</header>
+
+<style is:inline>
+.sec{display:flex;flex-direction:column;gap:24px;border-top:1px solid light-dark(#e1e0e9,#323946);padding-top:64px}
+@media (max-width:700px){.sec{padding-top:44px}}
+.sec header{display:flex;flex-direction:column;gap:12px}
+.sec h2{font-size:28px;line-height:1.25}
+.sec p{color:var(--body);max-width:68ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),opacity .9s var(--ease)}
+.card h3{font:600 16px/1.5 var(--sans);letter-spacing:-0.02em;color:var(--accent)}
+.card p{color:var(--ink)}
+</style>
+<style is:inline>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.5;color:var(--body)}
+.steps strong{font-weight:600;color:var(--ink)}
+.steps span{font:13px/1.4 var(--sans);color:var(--accent)}
+@media (max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style is:inline>
+.decs{display:flex;flex-direction:column;gap:80px}
+.dec{display:flex;flex-direction:column;gap:16px}
+.dec .eyebrow{color:var(--accent)}
+.dec h3{font-size:18px;line-height:1.4}
+.decs .dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.dec .txt{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:1}
+.dec .sq{grid-column:1;grid-row:1}
+.dec:nth-child(even) .txt{grid-column:1}
+.dec:nth-child(even) .sq{grid-column:2}
+.sq{margin:0;aspect-ratio:1/1;overflow:hidden;background:#0f0f10;border:1px solid var(--line)}
+.sq img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.decs .dec{grid-template-columns:minmax(0,1fr);gap:20px}.dec .txt,.dec .sq,.dec:nth-child(even) .txt,.dec:nth-child(even) .sq{grid-column:1;grid-row:auto}}
+</style>
+<section class="sec" id="overview">
+  <header class="rv"><span class="eyebrow">Overview</span><h2>Un servicio tradicional que necesitaba un canal digital</h2></header>
+  <p class="rv" style="--i:1">Romero Service ofrece servicios de gas, plomería y destapaciones. El objetivo era construir una presencia digital sólida y un nuevo canal de captación de clientes, transformando un servicio tradicional en una propuesta clara, profesional y orientada a la conversión.</p>
+</section>
+
+<section class="sec" id="problema">
+  <header class="rv"><span class="eyebrow">Problema</span><h2>Que cualquier visitante entienda, confíe y contacte</h2></header>
+  <p class="rv" style="--i:1">La estrategia se centró en simplificar la experiencia y <strong>responder rápido las principales dudas</strong> de cualquier potencial cliente.</p>
+  <div class="cards">
+    <article class="card rv" style="--i:1"><h3>Sin presencia digital</h3><p>El negocio necesitaba una presencia digital sólida y un canal propio para captar clientes nuevos.</p></article>
+    <article class="card rv" style="--i:2"><h3>Un rubro tradicional</h3><p>Había que traducir un servicio de oficio en una propuesta digital clara y profesional.</p></article>
+    <article class="card rv" style="--i:3"><h3>Dudas que frenan el contacto</h3><p>Qué hacen, si son confiables y cómo contactarlos: la landing tenía que responderlo rápido.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="rol">
+  <header class="rv"><span class="eyebrow">Mi rol</span><h2>Del relevamiento al posicionamiento</h2></header>
+  <p class="rv" style="--i:1">Diseñé la landing desde cero, en un proceso de cuatro etapas:</p>
+  <ol class="steps">
+    <li class="rv" style="--i:1"><span>01</span><strong>Relevamiento</strong>Servicios principales, público objetivo y necesidades comerciales del cliente.</li>
+    <li class="rv" style="--i:2"><span>02</span><strong>Benchmarking</strong>Buenas prácticas, patrones de navegación y oportunidades de diferenciación en sitios similares.</li>
+    <li class="rv" style="--i:3"><span>03</span><strong>Diseño</strong>Una estructura visual y funcional para comunicar, generar confianza y facilitar el contacto.</li>
+    <li class="rv" style="--i:4"><span>04</span><strong>SEO/SEM</strong>Posicionamiento orgánico y campañas en buscadores para sumar visibilidad.</li>
+  </ol>
+</section>
+
+<section class="sec" id="decisiones">
+  <header class="rv"><span class="eyebrow">Decisiones</span><h2>Tres preguntas que la landing responde</h2></header>
+  <div class="decs">
+    <article class="dec">
+      <div class="txt">
+      <h3 class="rv" style="--i:1">¿Qué servicios ofrecen? Responderlo en el primer pantallazo</h3>
+      <p class="rv" style="--i:2">La prioridad era que cualquier visitante <strong>supiera enseguida si Romero Service podía resolver su problema</strong>. El rubro se comunica desde el primer pantallazo y se complementa con una sección de servicios con descripciones breves y recursos visuales. Sin rodeos: respuestas inmediatas.</p>
+      </div>
+      <figure class="sq rimg rv" style="--i:3"><img src="img/servicios.jpg?v=2" width="1600" height="1600" loading="lazy" alt="Mockup de la landing: el hero y, debajo, las cards de gas, plomería y destapaciones"><figcaption>El primer pantallazo dice qué hacen, y la sección de servicios lo amplía con gas, plomería y destapaciones.</figcaption></figure>
+    </article>
+    <article class="dec">
+      <div class="txt">
+      <h3 class="rv" style="--i:1">¿Por qué confiar en ellos? Credibilidad y prueba social</h3>
+      <p class="rv" style="--i:2">Una vez identificado el servicio, la pregunta es por qué elegir a Romero Service. Sumé elementos que refuerzan la credibilidad del negocio, destacando sus atributos y beneficios, y <strong>testimonios de clientes que aportan prueba social</strong> a quienes todavía no conocen la empresa.</p>
+      </div>
+      <figure class="sq rimg rv" style="--i:3"><img src="img/confianza.jpg?v=2" width="1600" height="1600" loading="lazy" alt="Sección de inspecciones profesionales con atributos marcados con check y la franja de beneficios"><figcaption>Atributos con check y una franja de beneficios (cotización gratis, servicio 24 horas y garantía) para generar confianza.</figcaption></figure>
+    </article>
+    <article class="dec">
+      <div class="txt">
+      <h3 class="rv" style="--i:1">¿Cómo los contacto? WhatsApp en el centro de la experiencia</h3>
+      <p class="rv" style="--i:2">Una landing orientada a la conversión tiene que hacer que el contacto sea lo más simple posible. Por eso <strong>WhatsApp ocupa un lugar central</strong>, con llamados a la acción visibles y distribuidos a lo largo de la página, para reducir los pasos entre el interés del usuario y el primer contacto.</p>
+      </div>
+      <figure class="sq rimg rv" style="--i:3"><img src="img/contacto.jpg?v=2" width="1600" height="1600" loading="lazy" alt="Sección de emergencias, botón flotante de WhatsApp y formulario de presupuesto con los canales de contacto"><figcaption>WhatsApp siempre a mano: botón flotante, llamado a la acción en emergencias y un formulario de presupuesto con todos los canales.</figcaption></figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="visual">
+  <header class="rv"><span class="eyebrow">Sistema visual</span><h2>La estrategia también se ve</h2></header>
+  <p class="rv" style="--i:1">La tipografía y la paleta no cumplen solo una función estética: construyen una identidad profesional, transmiten confianza y ordenan la información. Y como la mayoría de las consultas llegan desde el celular, <strong>el diseño se pensó primero para mobile</strong>: estructura vertical, contenido fácil de escanear y llamados a la acción siempre a mano.</p>
+  <figure class="rkf rv" style="--i:2"><div class="rkw"><div class="rk" role="img" aria-label="Sistema visual de Romero Service animado: paleta celeste, crema, negro y verde WhatsApp, tipografías de títulos y textos, y componentes de la landing">
+  <div class="rk-pal">
+    <div class="rk-sw" style="--c:#5192E6;--t:#fff;--d:0"><span class="rk-f"></span><span class="rk-h">#5192E6</span><b>Celeste</b></div>
+    <div class="rk-sw" style="--c:#FAF3EB;--t:#191919;--d:1"><span class="rk-f"></span><span class="rk-h">#FAF3EB</span><b>Crema</b></div>
+    <div class="rk-sw" style="--c:#191919;--t:#fff;--d:2"><span class="rk-f"></span><span class="rk-h">#191919</span><b>Negro</b></div>
+    <div class="rk-sw" style="--c:#18DD14;--t:#fff;--d:3"><span class="rk-f"></span><span class="rk-h">#18DD14</span><b>WhatsApp</b></div>
+  </div>
+  <div class="rk-type">
+    <div class="rk-t1"><img src="img/kit/titulo.png" alt=""><span>Display condensada · Títulos</span></div>
+    <div class="rk-t2"><span class="rk-aa">Aa</span><span>Poppins · Textos y botones</span></div>
+  </div>
+  <div class="rk-cmp">
+    <img class="rk-c rk-trust" style="--d:0" src="img/kit/trust.png?v=2" alt="">
+    <div class="rk-c rk-checks" style="--d:1"><img src="img/kit/check.png" alt=""><i></i><img src="img/kit/check.png" alt=""><i></i><img src="img/kit/check.png" alt=""><i></i></div>
+    <div class="rk-c rk-btns" style="--d:2"><img src="img/kit/btn-enviar.png?v=2" alt=""><img src="img/kit/btn-contacto.png" alt=""></div>
+    <span class="rk-c rk-wa" style="--d:3"><img src="img/kit/wa.png" alt=""></span>
+  </div>
+</div></div><figcaption>El sistema visual de la landing: paleta, tipografías y los componentes que se repiten a lo largo de la página.</figcaption></figure>
+
+</section>
+
+<section class="sec" id="resultado">
+  <header class="rv"><span class="eyebrow">Resultado</span><h2>Visitas que se convierten en contactos</h2></header>
+  <div class="stat rv" style="--i:1">
+    <span class="num">+50%</span>
+    <div><strong>de tasa de conversión</strong><p>Una landing que transforma visitas en oportunidades reales de contacto, combinando una comunicación directa, una estructura estratégica y una experiencia simple.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="aprendizajes">
+  <header class="rv"><span class="eyebrow">Aprendizajes</span><h2>Lo que me llevo del proceso</h2></header>
+  <p class="rv" style="--i:1">No hace falta una plataforma compleja para generar resultados: una estrategia clara, una estructura bien organizada y decisiones de diseño centradas en el usuario pueden convertir una landing en una herramienta comercial efectiva.</p>
+  <p class="rv" style="--i:2">Mi principal aprendizaje fue que diseñar no es solo presentar información, sino <strong>organizarla para acompañar al usuario desde su primera visita hasta la decisión de contactar</strong>.</p>
+</section>
+</main>
+</div>
+
+<style is:inline>
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;padding:32px clamp(20px,3vw,46px) 40px;font-size:15px;letter-spacing:-0.02em;color:var(--ink)}
+.foot nav{display:flex;gap:40px}
+.foot a{color:var(--ink);text-decoration:none}
+@media (max-width:1000px){.foot{padding:32px 24px 40px}}
+@media (max-width:560px){.foot nav{gap:24px}}
+</style>
+<footer class="foot">
+  <span>Martín Gioia Navarro · 2026</span>
+  <nav aria-label="Contacto"><a href="https://www.linkedin.com/in/martingioia/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:martingioia1@gmail.com">Email</a><a href="#">CV</a></nav>
+</footer>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline>
+{
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else items.forEach(el => el.classList.add('in'));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    try {
+      lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true });
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    } catch (e) { lenis = null; }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', ev => {
+    const id = a.getAttribute('href').slice(1);
+    const target = id === 'top' ? document.body : document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    if (lenis) lenis.scrollTo(id === 'top' ? 0 : target, { offset: -72, duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4) });
+    else window.scrollTo({ top: id === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY - 72, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  // ---- Barra de progreso ----
+  const pbLine = document.querySelector('.pb .line');
+  const pbUpdate = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    pbLine.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  };
+  let pbTick = 0;
+  window.addEventListener('scroll', () => { cancelAnimationFrame(pbTick); pbTick = requestAnimationFrame(pbUpdate); }, { passive: true });
+  window.addEventListener('resize', pbUpdate);
+  pbUpdate();
+  document.querySelectorAll('.pb a.rl, .foot a').forEach(a => {
+    const t = a.textContent;
+    const r = document.createElement('span'); r.className = 'roll';
+    const i = document.createElement('span'); i.textContent = t; i.dataset.t = t;
+    r.appendChild(i); a.textContent = ''; a.appendChild(r); a.setAttribute('aria-label', t);
+  });
+  // ---- Índice activo ----
+  const tocLinks = [...document.querySelectorAll('.toc a')];
+  const tocSecs = tocLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  let tocLast = '';
+  const tocPick = () => {
+    const y = window.innerHeight * 0.35;
+    let cur = tocSecs[0] ? tocSecs[0].id : '';
+    for (const s of tocSecs) if (s.getBoundingClientRect().top <= y) cur = s.id;
+    if (cur === tocLast) return;
+    tocLast = cur;
+    tocLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+    const on = tocLinks.find(a => a.classList.contains('on'));
+    const tocEl = document.querySelector('.toc');
+    if (on && tocEl && window.innerWidth <= 1000) tocEl.scrollTo({ left: Math.max(0, on.offsetLeft - 24), behavior: reduce ? 'auto' : 'smooth' });
+  };
+  let tocTick = 0;
+  window.addEventListener('scroll', () => { cancelAnimationFrame(tocTick); tocTick = requestAnimationFrame(tocPick); }, { passive: true });
+  window.addEventListener('resize', tocPick);
+  tocPick();
+}
+</script>
+<script is:inline>{
+  // Sistema visual: se arma una sola vez al entrar en pantalla
+  const rk = document.querySelector('.rk');
+  if (rk) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rk.classList.add('play'); io.disconnect(); } }), { threshold: .4 });
+      io.observe(rk);
+    } else rk.classList.add('play');
+  }
+}</script>
+</body>
+</html>

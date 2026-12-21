@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSR · Caso de estudio</title>
+<meta name="description" content="Rediseño de la web del Virus Sincicial Respiratorio para GSK Argentina.">
+<link rel="canonical" href="https://martingioia.com/casos/vsr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VSR · Caso de estudio">
+<meta property="og:description" content="Rediseño de la web del Virus Sincicial Respiratorio para GSK Argentina.">
+<meta property="og:url" content="https://martingioia.com/casos/vsr/">
+<meta property="og:image" content="https://martingioia.com/casos/vsr/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Roboto:wght@100..900&family=Geist+Mono&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style is:inline>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fafafa,#11151b);--title:light-dark(#32404f,#e6ebf1);--ink:light-dark(#32404f,#dfe5ec);--body:light-dark(#747d8e,#9aa4b4);
+  --muted:light-dark(#a6a6a6,#6f7785);--meta:light-dark(#858fa4,#8b95a8);--accent:light-dark(#174927,#a9dcb6);
+  --card:light-dark(#ffffff,#181d25);--line:light-dark(#eeedf4,#262c36);--tint:light-dark(#eef3fb,#17202c);
+  --head:"Libre Baskerville",Georgia,serif;--head-w:400;--head-ls:-0.02em;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);font-weight:var(--head-w);letter-spacing:var(--head-ls);margin:0;color:var(--title)}
+p{margin:0}
+.eyebrow{font:500 14px/1.4 var(--sans);letter-spacing:-0.01em;color:var(--muted)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style is:inline>
+.page{display:grid;grid-template-columns:minmax(150px,1fr) min(880px,max(50vw,560px)) minmax(150px,1fr);column-gap:24px;padding:120px 0 80px}
+main{grid-column:2;grid-row:1}
+.toc{grid-column:1;grid-row:1;position:sticky;top:120px;align-self:start;padding-left:20px;margin-top:8px}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:300;line-height:1.5;letter-spacing:-0.02em}
+.toc a{display:flex;align-items:center;gap:10px;color:var(--meta);text-decoration:none;transition:color .25s}
+.toc a::before{content:"";width:2px;height:14px;border-radius:1px;flex:none;background:transparent;transition:background .25s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--accent)}
+.toc a.on::before{background:var(--accent)}
+@media (max-width:1000px){
+  .page{grid-template-columns:minmax(0,1fr);width:min(720px,100% - 48px);margin:0 auto;padding-top:104px}
+  .toc{grid-column:1;grid-row:1;top:48px;z-index:5;margin:0 -24px 40px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc ul{flex-direction:row;gap:24px;width:max-content}
+  .toc li{flex:none}
+  .toc a{padding:14px 0;white-space:nowrap}
+  .toc a::before{display:none}
+  .toc a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+  main{grid-column:1;grid-row:2}
+}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+main{display:flex;flex-direction:column;gap:64px;min-width:0}
+.crumb a{color:inherit;text-decoration:none;transition:color .2s}
+.crumb a:hover{color:var(--ink)}
+.shot{margin:0;display:flex;flex-direction:column;gap:12px}
+.shot img{display:block;width:100%;height:auto;border-radius:0;border:1px solid var(--line);background:var(--card)}
+.shot figcaption{font-size:13px;color:var(--meta)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:700px){.page{padding:88px 0 64px}main{gap:44px}.pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hero h1{font-size:28px!important}.sec h2{font-size:24px!important}.decs{gap:56px!important}.card{padding:20px!important}}
+</style>
+<style is:inline>
+.pb{position:fixed;inset:0 0 auto;z-index:50;height:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(20px,3vw,46px);background:light-dark(rgb(250 250 250/.9),rgb(17 21 27/.9));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-size:14px;letter-spacing:-0.02em}
+.pb a{color:var(--meta);text-decoration:none}
+.pb .l{display:flex;align-items:center;gap:14px;color:var(--meta)}
+.pb .l .lgo{color:var(--title)}
+.pb .l svg{display:block;height:16px;width:auto}
+.pb .l .sep{width:1px;height:16px;background:var(--line)}
+.pb .l .lgo,.pb .l .sep{display:none}
+/* Sin palabras sueltas al final de línea */
+p,li,dd,figcaption{text-wrap:pretty}
+/* Palabras clave: mismo peso, color de título */
+strong{font-weight:inherit;color:var(--title)}
+h1,h2,h3{text-wrap:balance}
+.pb .l b{font-weight:500;color:var(--ink)}
+.pb .r a{color:var(--ink)}
+.pb .r a span.n{color:var(--accent)}
+.pb .line{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.roll{display:inline-block;overflow:hidden;height:1.4em;line-height:1.4;vertical-align:bottom}
+.roll>span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.roll>span::after{content:attr(data-t);display:block}
+a:hover>.roll>span,a:focus-visible>.roll>span{transform:translateY(-50%)}
+.pb a.back,.pb a.fwd{display:inline-flex;align-items:center;gap:9px}
+.pb a.back::before,.pb a.fwd::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 0 1.5px 1.5px;flex:none;transition:transform .35s var(--ease)}
+.pb a.back::before{transform:rotate(45deg)}
+.pb a.fwd::after{transform:rotate(-135deg)}
+.pb a.back:hover::before{transform:translateX(-3px) rotate(45deg)}
+.pb a.fwd:hover::after{transform:translateX(3px) rotate(-135deg)}
+@media (max-width:1000px){.pb{padding:0 24px}.toc{display:none!important}}
+@media (max-width:560px){.pb{font-size:13px}.pb .l b,.pb .l .slash,.pb .l .lgo,.pb .l .sep{display:none}}
+</style>
+<header class="pb" aria-label="Navegación">
+  <div class="l"><a class="lgo" href="/" aria-label="Martín Gioia Navarro, inicio"><svg viewBox="-2 -2 516 128" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M410.32 21.26C406.17 24.46 398.42 30.35 396.27 30.35C391.75 30.35 389.98 27.11 389.98 24.22C389.98 20.39 409.74 -0.67 412.76 -0.67C419.49 -0.67 423.04 3.08 423.04 8.67C423.04 11.83 418.14 15.24 410.32 21.26ZM64.47 79.02C74.04 70.07 84.35 54.45 95.40 54.45C99.64 54.45 107.01 57.51 107.01 67.53C107.01 70.05 105.41 79.42 104.42 82.89C118.78 69.45 123.97 60.87 133.73 60.87C139.11 60.87 145.44 64.94 145.44 73.23C145.44 81.93 141.93 89.67 141.39 101.04C165.85 89.31 176.75 52.93 203.67 52.93C211.41 52.93 218.67 60.02 218.67 67.58C218.67 71.38 216.04 76.37 216.04 76.37C216.04 76.40 218.00 80.12 218.00 81.75C218.00 85.49 213.95 90.54 214.82 101.27C224.73 97.74 231.53 86.22 237.65 77.81C245.62 66.86 244.18 60.83 261.02 60.83C268.20 60.83 279.13 64.27 279.13 75.02C279.13 80.33 274.66 88.51 273.24 97.91C288.51 93.00 314.99 65.86 316.98 48.89C302.60 48.40 284.28 53.78 272.49 53.78C272.49 53.78 267.53 47.23 267.53 44.64C267.53 37.66 283.48 37.97 293.22 36.12C302.78 34.31 313.21 34.31 322.91 32.70C328.21 18.18 334.85 5.28 342.43 5.28C350.74 5.28 352.97 12.27 352.97 14.41C352.97 18.37 348.37 29.35 347.14 31.91C374.88 34.43 379.65 32.26 411.86 40.38C410.47 42.91 405.80 52.16 405.14 53.59C383.53 48.92 370.01 47.67 339.66 47.67C336.88 47.67 321.92 77.64 321.92 96.48C321.92 97.56 322.79 101.59 325.51 101.59C331.45 101.59 340.53 92.54 349.95 82.38C366.87 64.14 366.80 55.98 375.22 55.98C377.37 55.98 383.11 59.27 383.11 64.09C383.11 69.80 367.64 88.64 371.66 102.01C394.06 95.85 417.93 56.39 430.26 56.39C432.52 56.39 441.03 57.87 441.03 67.19C441.03 69.05 436.90 78.94 434.98 84.98C443.87 78.89 452.02 68.96 462.40 68.96C470.68 68.96 475.99 75.18 475.99 81.67C475.99 92.41 475.99 88.76 474.66 98.28C486.50 95.34 495.04 92.60 507.95 93.03C508.77 96.69 510.91 104.53 511.78 108.04C490.17 107.57 482.30 114.98 472.64 114.98C464.94 114.98 458.72 110.06 458.72 100.49C458.72 100.36 459.27 89.08 459.16 86.97C445.86 95.61 430.65 109.97 425.58 109.97C419.63 109.97 414.15 106.40 414.15 98.54C414.15 98.54 416.70 88.59 416.87 86.72C403.49 100.35 386.11 117.74 371.49 117.74C358.43 117.74 355.66 107.29 354.13 100.37C345.45 109.35 333.65 119.03 323.18 119.03C309.33 119.03 304.90 108.48 304.78 95.51C295.13 103.66 283.76 114.14 271.14 114.14C262.26 114.14 256.66 108.09 256.66 99.97C256.66 91.73 259.82 85.72 262.89 77.26C250.88 79.85 262.98 71.75 240.29 100.77C235.01 107.51 224.48 117.57 215.05 117.57C204.81 117.57 200.70 110.72 198.37 103.49C189.80 110.33 182.79 117.11 173.18 117.11C163.75 117.11 161.97 110.11 159.40 108.01C154.14 112.15 147.23 117.62 139.47 117.62C130.32 117.62 124.96 111.04 124.96 101.07C124.96 94.54 127.09 88.20 127.70 81.82C112.14 96.38 103.48 108.16 96.27 108.16C88.70 108.16 85.95 102.79 85.95 97.73C85.95 88.94 88.20 83.91 88.72 76.59C72.26 92.31 61.19 109.58 54.12 109.58C51.75 109.58 43.58 108.90 43.58 98.97C43.58 90.67 48.79 72.68 50.66 60.48C35.06 77.51 21.73 106.09 13.87 124.56C5.49 123.43 0.03 118.99 0.03 116.85C0.03 105.14 37.08 37.32 55.59 37.32C63.25 37.32 69.02 41.96 69.02 52.66C69.02 58.05 65.98 71.47 64.47 79.02ZM201.31 77.96C201.31 77.38 201.07 70.51 200.45 70.66C191.13 74.62 176.44 90.44 175.26 100.54C186.38 96.08 198.03 82.12 201.31 77.96Z"/></svg></a><span class="sep" aria-hidden="true"></span><a class="rl back" href="/">Home</a><span class="slash" aria-hidden="true">/</span><b>VSR · GSK Argentina</b></div>
+  <div class="r"><a class="rl fwd" href="/casos/romero-service/">Siguiente: Romero Service</a></div>
+  <span class="line" aria-hidden="true"></span>
+</header>
+<div class="page">
+<nav class="toc" aria-label="Secciones del caso"><ul><li><a href="#overview">Overview</a></li><li><a href="#problema">Problema</a></li><li><a href="#rol">Mi rol</a></li><li><a href="#decisiones">Decisiones</a></li><li><a href="#resultado">Resultado</a></li><li><a href="#aprendizajes">Aprendizajes</a></li></ul></nav>
+<main id="top">
+<style is:inline>
+.hero{display:flex;flex-direction:column;gap:32px}
+.hero .crumb{font-size:14px;color:var(--meta)}
+.hero h1{font-size:32px;line-height:1.2;margin:16px 0}
+.hero .lead{font-size:16px;line-height:1.6;color:var(--body);max-width:68ch}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:0}
+.meta dd{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--ink)}
+@media (max-width:600px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style is:inline>
+.dark{background:#0f0f10;border-radius:0;display:grid;place-items:center;padding:clamp(16px,4%,40px);overflow:hidden}
+.dark img{border:0;border-radius:0;max-height:560px;width:auto;max-width:100%}
+.hero .cover .dark{aspect-ratio:16/9;padding:clamp(12px,3%,32px);grid-template-rows:minmax(0,1fr)}
+.hero .cover .dark img{height:100%;max-height:100%;width:auto;object-fit:contain}
+.hero .cover .dark.full{padding:0}
+.hero .cover .dark.full img{width:100%;height:100%;object-fit:cover}
+</style>
+<header class="hero">
+  <div>
+    
+    <h1 class="rv" style="--i:1">Información de salud que se entiende de un vistazo</h1>
+    <p class="lead rv" style="--i:2">Rediseño integral de la web sobre el Virus Sincicial Respiratorio para GSK Argentina: de un sitio desactualizado y difícil de usar en el celular a <strong>una experiencia moderna, clara y preparada para crecer</strong>.</p>
+  </div>
+  <figure class="shot cover rv" style="--i:3"><div class="dark full"><img src="img/portada.jpg" width="2400" height="1350" alt="Web del Virus Sincicial Respiratorio rediseñada, en desktop y en el celular"></div><figcaption>La sección “VSR y adultos mayores” del sitio rediseñado, en desktop y en mobile.</figcaption></figure>
+  <dl class="meta">
+    <div class="rv" style="--i:4"><dt class="eyebrow">Rol</dt><dd>Wireframing, prototipado, UI Kit</dd></div>
+    <div class="rv" style="--i:5"><dt class="eyebrow">Cliente</dt><dd>GSK Argentina</dd></div>
+    <div class="rv" style="--i:6"><dt class="eyebrow">Agencia</dt><dd>Gaucho Digital</dd></div>
+    <div class="rv" style="--i:7"><dt class="eyebrow">Año</dt><dd>2024</dd></div>
+  </dl>
+</header>
+
+<style is:inline>
+.sec{display:flex;flex-direction:column;gap:24px;border-top:1px solid light-dark(#e1e0e9,#323946);padding-top:64px}
+@media (max-width:700px){.sec{padding-top:44px}}
+.sec header{display:flex;flex-direction:column;gap:12px}
+.sec h2{font-size:28px;line-height:1.25}
+.sec p{color:var(--body);max-width:68ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),opacity .9s var(--ease)}
+.card h3{font:600 16px/1.5 var(--sans);letter-spacing:-0.02em;color:var(--accent)}
+.card p{color:var(--ink)}
+</style>
+<section class="sec" id="overview">
+  <header class="rv"><span class="eyebrow">Overview</span><h2>Una web que tenía que informar, y no lo lograba</h2></header>
+  <p class="rv" style="--i:1">El sitio del VSR informa a adultos mayores y a personas con enfermedades crónicas sobre un virus respiratorio que puede volverse grave: qué es, cuáles son sus síntomas y cómo prevenirlo. <strong>Es un contenido que puede cambiar una decisión de salud</strong>, pero la web existente no estaba a la altura: se veía desactualizada y en el celular costaba usarla.</p>
+</section>
+
+<section class="sec" id="problema">
+  <header class="rv"><span class="eyebrow">Problema</span><h2>Mucho que decir, poca experiencia para decirlo</h2></header>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <article class="card rv" style="--i:1"><h3>Una estética que quedó atrás</h3><p>La interfaz no transmitía la confianza ni la actualidad que se espera de una marca de salud.</p></article>
+    <article class="card rv" style="--i:2"><h3>Mobile como segunda opción</h3><p>La baja optimización para celulares limitaba la funcionalidad y la accesibilidad del sitio.</p></article>
+    <article class="card rv" style="--i:3"><h3>Contenido médico denso</h3><p>Información importante presentada como bloques de texto, difícil de recorrer para un público adulto mayor.</p></article>
+    <article class="card rv" style="--i:4"><h3>Una base que no escalaba</h3><p>Sin un sistema detrás, cada sección nueva era un diseño desde cero.</p></article>
+  </div>
+</section>
+
+<style is:inline>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.5;color:var(--body)}
+.steps strong{font-weight:600;color:var(--ink)}
+.steps span{font:13px/1.4 var(--sans);color:var(--accent)}
+@media (max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="rol">
+  <header class="rv"><span class="eyebrow">Mi rol</span><h2>De la estructura al sistema visual</h2></header>
+  <p class="rv" style="--i:1">Trabajé desde la agencia Gaucho Digital para GSK Argentina. Me encargué de <strong>la estructura, el prototipado y el UI Kit</strong>: desde analizar el sitio existente hasta entregar una interfaz lista para implementar.</p>
+  <ol class="steps">
+    <li class="rv" style="--i:1"><span>01</span><strong>Research</strong>Analicé la estructura del sitio existente para detectar qué ajustar.</li>
+    <li class="rv" style="--i:2"><span>02</span><strong>Wireframing</strong>Wireframes de fidelidad media-alta para validar flujo y funcionalidad.</li>
+    <li class="rv" style="--i:3"><span>03</span><strong>Diseño</strong>La interfaz final, construida sobre un UI Kit propio.</li>
+  </ol>
+</section>
+
+<style is:inline>
+.decs{display:flex;flex-direction:column;gap:80px}
+.dec{display:flex;flex-direction:column;gap:16px}
+.dec .eyebrow{color:var(--accent)}
+.dec h3{font-size:18px;line-height:1.4}
+.decs .dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.dec .txt{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:1}
+.dec .sq{grid-column:1;grid-row:1}
+.dec:nth-child(even) .txt{grid-column:1}
+.dec:nth-child(even) .sq{grid-column:2}
+.sq{margin:0;display:flex;flex-direction:column;gap:12px}
+.sq img{aspect-ratio:1/1;border:1px solid var(--line);background:#0f0f10}
+.sq figcaption,.shot.cover figcaption{font-size:13px;line-height:1.5;color:var(--meta)}
+.shot.cover{display:flex;flex-direction:column;gap:12px}
+.sq img{display:block;width:100%;height:auto;object-fit:cover}
+/* UI Kit animado */
+.sq .uikw{container-type:inline-size}
+.sq .uik{position:relative;aspect-ratio:1/1;background:#0b0b0b;border:1px solid var(--line);padding:4.5cqw;display:grid;grid-template-rows:27fr 46fr 15fr;gap:3cqw;overflow:hidden;font-family:Roboto,var(--sans);letter-spacing:0}
+.uik .k-row,.uik .k-mid{background:#161616;border-radius:3.2cqw;padding:2.6cqw;display:grid;gap:2.4cqw}
+.uik .k-colors{grid-template-columns:repeat(3,1fr)}
+.uik .k-sw{position:relative;border-radius:2.4cqw;overflow:hidden;padding:2.6cqw;display:flex;flex-direction:column;justify-content:space-between;color:var(--t)}
+.uik .k-fill{position:absolute;inset:0;background:var(--c);transform-origin:50% 100%}
+.uik .k-sw:nth-child(3) .k-fill{box-shadow:inset 0 0 0 1px #2e2e2e}
+.uik .k-hex,.uik .k-sw b{position:relative}
+.uik .k-hex{font-size:2.3cqw;opacity:.85}
+.uik .k-sw b{font-size:3.7cqw;line-height:1.05;font-weight:700}
+.uik .k-mid{background:none;padding:0;grid-template-columns:55fr 45fr;gap:3cqw}
+.uik .k-type,.uik .k-icons{background:#161616;border-radius:3.2cqw}
+.uik .k-type{position:relative;overflow:hidden;padding:3.4cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.uik .k-bb{position:absolute;left:3.4cqw;top:1cqw;font-size:30cqw;line-height:1;font-weight:700;color:#3d3d3d;letter-spacing:-.02em}
+.uik .k-tn{display:flex;flex-direction:column;font-size:3cqw;color:#6d6d6d;line-height:1.2}
+.uik .k-tn b{color:#8a8a8a;font-weight:700}
+.uik .k-icons{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;padding:3.4cqw;place-items:center}
+.uik .k-ic{width:100%;aspect-ratio:1/1;background:#d3fb58;border-radius:3cqw;display:grid;place-items:center}
+.uik .k-ic svg{width:70%;height:70%;fill:none;stroke:#174927;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.uik .k-btns{grid-template-columns:repeat(6,1fr);align-items:center;padding:0 2.6cqw;outline:1px dashed #6b4bd8;outline-offset:-1.6cqw}
+.uik .k-b{display:flex;align-items:center;justify-content:center;gap:1cqw;height:5.4cqw;border-radius:1cqw;font-size:2cqw;font-weight:500;white-space:nowrap}
+.uik .k-b i{font-style:normal;font-size:2.6cqw;line-height:1}
+.uik .o{border:1px solid #8a8a8a;color:#fff}.uik .w{background:#fff;color:#111}.uik .x{background:#e6e6e6;color:#bdbdbd}
+.uik .l1{background:#d3fb58;color:#174927;box-shadow:0 0 0 .4cqw rgb(211 251 88/.25)}.uik .l2{background:#c2ee45;color:#174927}
+.uik .l3{background:#d3fb58;color:#174927;box-shadow:0 0 0 .45cqw #9bc935}
+.uik .k-cur{position:absolute;left:0;top:0;width:3.2cqw;height:3.2cqw;opacity:0;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 8-6 1.6L10 19z' fill='%23fff' stroke='%23111' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* Estado inicial (solo con JS y sin movimiento reducido) */
+.js .uik .k-row,.js .uik .k-type,.js .uik .k-icons{opacity:0;transform:translateY(3cqw)}
+.js .uik .k-fill{transform:scaleY(0)}
+.js .uik .k-hex,.js .uik .k-sw b{opacity:0;transform:translateY(1.5cqw)}
+.js .uik .k-bb{opacity:0;transform:translateX(-4cqw);font-weight:100}
+.js .uik .k-tn{opacity:0}
+.js .uik .k-ic{transform:scale(.4);opacity:0}
+.js .uik .k-ic svg *{stroke-dasharray:1;stroke-dashoffset:1}
+.js .uik .k-b{opacity:0;transform:translateY(2cqw) scale(.9)}
+
+/* Secuencia */
+.uik.play .k-row,.uik.play .k-type,.uik.play .k-icons{animation:k-up .7s var(--ease) both}
+.uik.play .k-mid .k-type{animation-delay:.75s}.uik.play .k-mid .k-icons{animation-delay:.9s}.uik.play .k-btns{animation-delay:1.9s}
+.uik.play .k-fill{animation:k-fill .8s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(.25s + var(--d) * .14s)}
+.uik.play .k-hex,.uik.play .k-sw b{animation:k-up .6s var(--ease) both;animation-delay:calc(.7s + var(--d) * .14s)}
+.uik.play .k-sw b{animation-delay:calc(.8s + var(--d) * .14s)}
+.uik.play .k-bb{animation:k-bb 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:1s}
+.uik.play .k-tn{animation:k-in .6s ease both;animation-delay:1.6s}
+.uik.play .k-ic{animation:k-pop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(1.15s + var(--d) * .12s)}
+.uik.play .k-ic svg *{animation:k-draw 1.1s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(1.45s + var(--d) * .12s)}
+.uik.play .k-b{animation:k-btn .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(2.15s + var(--d) * .09s)}
+.uik.play .k-cur{animation:k-cur 2.6s cubic-bezier(.5,0,.2,1) both;animation-delay:2.9s}
+.uik.play .l2{animation:k-btn .55s cubic-bezier(.3,1.4,.5,1) both,k-press 2.6s ease both;animation-delay:calc(2.15s + 4 * .09s),2.9s}
+@keyframes k-up{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+@keyframes k-in{from{opacity:0}to{opacity:1}}
+@keyframes k-fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes k-bb{0%{opacity:0;transform:translateX(-4cqw);font-weight:100}40%{opacity:1}100%{opacity:1;transform:none;font-weight:700}}
+@keyframes k-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes k-draw{to{stroke-dashoffset:0}}
+@keyframes k-btn{from{opacity:0;transform:translateY(2cqw) scale(.9)}to{opacity:1;transform:none}}
+@keyframes k-cur{0%{opacity:0;transform:translate(88cqw,96cqw)}15%{opacity:1}55%,70%{transform:translate(68cqw,86.5cqw)}62%{transform:translate(68cqw,86.5cqw) scale(.85)}100%{opacity:0;transform:translate(74cqw,98cqw)}}
+@keyframes k-press{0%,58%,72%,100%{transform:none;filter:none}62%,68%{transform:scale(.94);filter:brightness(.92)}}
+@media (prefers-reduced-motion:reduce){.uik *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.uik .k-bb{font-weight:700!important}.uik .k-cur{display:none}}
+
+@media (max-width:760px){.decs .dec{grid-template-columns:minmax(0,1fr);gap:20px}.dec .txt,.dec .sq,.dec:nth-child(even) .txt,.dec:nth-child(even) .sq{grid-column:1;grid-row:auto}}
+</style>
+<section class="sec" id="decisiones">
+  <header class="rv"><span class="eyebrow">Decisiones</span><h2>Tres decisiones clave</h2></header>
+  <div class="decs">
+    <article class="dec">
+      <div class="txt">
+      <h3 class="rv" style="--i:1">Contar una historia antes de dar un dato</h3>
+      <p class="rv" style="--i:2">Nadie se queda a leer sobre un virus si no siente que le habla a él. Por eso el sitio abre con momentos cotidianos (una charla en familia, una comida con amigos) atravesados por un corte de papel rasgado y un mensaje directo: "este encuentro podría ser interrumpido por el VSR". El recurso visual hace tangible el riesgo y <strong>engancha al usuario antes de pedirle que lea</strong>.</p>
+      </div>
+      <figure class="sq rv" style="--i:3"><img src="img/historia.jpg?v=3" width="1600" height="1600" loading="lazy" alt="Tres celulares con los headers de la web del VSR: escenas cotidianas atravesadas por un corte de papel rasgado"><figcaption>Los headers de tres secciones del sitio: cada una abre con una escena cotidiana atravesada por el corte de papel rasgado.</figcaption></figure>
+    </article>
+    <article class="dec">
+      <div class="txt">
+      <h3 class="rv" style="--i:1">Información médica que se escanea, no que se lee</h3>
+      <p class="rv" style="--i:2">El contenido médico es denso y el público es mayormente adulto mayor. En lugar de bloques de texto, <strong>lo transformé en piezas que se entienden de un vistazo</strong>: síntomas en una grilla de íconos, solapas para elegir el tema según el caso de cada persona, acordeones para las preguntas frecuentes y una lista de preguntas para llevarle al médico, que se puede descargar. Cada formato responde a cómo se va a usar esa información.</p>
+      </div>
+      <figure class="sq rv" style="--i:3"><img src="img/escaneable.jpg?v=2" width="1600" height="1600" loading="lazy" alt="Mockup de la web del VSR: síntomas con íconos en desktop, solapas y acordeones de preguntas, y factores de riesgo en cards en el celular"><figcaption>Un formato para cada tipo de información: síntomas en una grilla de íconos, preguntas frecuentes en solapas y acordeones, y factores de riesgo en cards.</figcaption></figure>
+    </article>
+    <article class="dec">
+      <div class="txt">
+      <h3 class="rv" style="--i:1">Un sistema que respeta la marca y la lleva más lejos</h3>
+      <p class="rv" style="--i:2">Mantuve los colores de la marca, pero <strong>los convertí en un sistema</strong>: el verde profundo para dar confianza, el lima para guiar la mirada hacia lo accionable y Roboto para una lectura clara en cualquier pantalla. <strong>Lo documenté en un UI Kit</strong> con paleta, tipografía, iconografía y estados de botones, para que cada sección nueva mantenga la coherencia sin empezar de cero. Y lo validé desde los wireframes, que sirvieron como guía precisa para el diseño final.</p>
+      </div>
+      <figure class="sq rv" style="--i:3"><div class="uikw"><div class="uik" role="img" aria-label="UI Kit del VSR animado: paleta verde, lima y negro, tipografía Roboto, íconos y estados de botones">
+  <div class="k-row k-colors">
+    <div class="k-sw" style="--c:#174927;--t:#d3fb58;--d:0"><span class="k-fill"></span><span class="k-hex">#174927</span><b>CalPoly<br>Green</b></div>
+    <div class="k-sw" style="--c:#d3fb58;--t:#174927;--d:1"><span class="k-fill"></span><span class="k-hex">#D3FB58</span><b>Lime</b></div>
+    <div class="k-sw" style="--c:#242424;--t:#d3fb58;--d:2"><span class="k-fill"></span><span class="k-hex">#242424</span><b>Eerie<br>Black</b></div>
+  </div>
+  <div class="k-mid">
+    <div class="k-type"><span class="k-bb">Bb</span><span class="k-tn"><b>Roboto</b>Bold/Regular</span></div>
+    <div class="k-icons">
+      <span class="k-ic" style="--d:0"><svg viewBox="0 0 48 48"><path pathLength="1" d="M23 9c-3-3-9-2-10 3-4 0-6 4-4 7-3 2-3 7 1 9-1 4 2 7 6 7 1 3 5 4 7 2V9zM25 9c3-3 9-2 10 3 4 0 6 4 4 7 3 2 3 7-1 9 1 4-2 7-6 7-1 3-5 4-7 2"/><path pathLength="1" d="M16 18c2 0 3 1 3 3M15 27c2-1 4 0 4 2M31 15l-3 6h4l-3 6"/></svg></span>
+      <span class="k-ic" style="--d:1"><svg viewBox="0 0 48 48"><path pathLength="1" d="M18 20h12l2 5v16a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V25zM20 20v-5h8v5M20 15h-3l-2-3h10M28 12h6M33 9l3-2M34 12h3M33 15l3 2M20 31h8"/></svg></span>
+      <span class="k-ic" style="--d:2"><svg viewBox="0 0 48 48"><path pathLength="1" d="M12 10h16a4 4 0 0 1 4 4v3M22 10v-3M32 21v1M30 24v1M34 25v1M8 38l6-6c2-2 5-3 8-2l8 2a2 2 0 0 1-1 4l-7-1M14 41l4-3h10l10-7a2 2 0 0 0-3-3l-6 4"/></svg></span>
+      <span class="k-ic" style="--d:3"><svg viewBox="0 0 48 48"><circle pathLength="1" cx="24" cy="24" r="9"/><path pathLength="1" d="M24 15v-5M24 33v5M15 24h-5M33 24h5M17.6 17.6l-3.5-3.5M30.4 30.4l3.5 3.5M30.4 17.6l3.5-3.5M17.6 30.4l-3.5 3.5M22 10h4M22 38h4M10 22v4M38 22v4"/><circle pathLength="1" cx="21" cy="22" r="1.6"/><circle pathLength="1" cx="27" cy="25" r="1.6"/><circle pathLength="1" cx="22.5" cy="28" r="1"/></svg></span>
+    </div>
+  </div>
+  <div class="k-row k-btns">
+    <span class="k-b o" style="--d:0">Botón <i>+</i></span>
+    <span class="k-b w" style="--d:1">Botón <i>+</i></span>
+    <span class="k-b x" style="--d:2">Botón <i>+</i></span>
+    <span class="k-b l1" style="--d:3">Botón <i>+</i></span>
+    <span class="k-b l2" style="--d:4">Botón <i>+</i></span>
+    <span class="k-b l3" style="--d:5">Botón <i>+</i></span>
+  </div>
+  <span class="k-cur" aria-hidden="true"></span>
+</div></div><figcaption>UI Kit del sitio: paleta de colores, tipografía Roboto, iconografía y estados de botones.</figcaption></figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="resultado">
+  <header class="rv"><span class="eyebrow">Resultado</span><h2>Una web moderna, clara y lista para crecer</h2></header>
+  <p class="rv" style="--i:1">El rediseño integral transformó un sitio desactualizado en una experiencia a la altura de la marca y de la importancia de su mensaje.</p>
+  <div class="cards">
+    <article class="card rv" style="--i:1"><h3>Una marca que se reconoce</h3><p>Los colores de siempre, ahora organizados en un sistema visual moderno y consistente.</p></article>
+    <article class="card rv" style="--i:2"><h3>Pensada para el celular</h3><p>Cada elemento y funcionalidad, accesible y usable en pantallas de cualquier tamaño.</p></article>
+    <article class="card rv" style="--i:3"><h3>Preparada para crecer</h3><p>Con el UI Kit, sumar contenido nuevo es combinar piezas que ya existen.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="aprendizajes">
+  <header class="rv"><span class="eyebrow">Aprendizajes</span><h2>Lo que me llevo del proceso</h2></header>
+  <p class="rv" style="--i:1">Diseñar información de salud cambia las prioridades: <strong>cada decisión estética tiene que estar al servicio de la claridad</strong>, porque del otro lado hay alguien que puede tomar una decisión importante con lo que lee.</p>
+  <p class="rv" style="--i:2">También aprendí a diseñar dentro de los límites de una marca establecida y de una agencia: el desafío no fue inventar una identidad, sino <strong>sacarle más provecho a la que ya existía</strong>.</p>
+</section>
+
+<style is:inline>
+.next{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.next a{font:var(--head-w) 24px/1.25 var(--head);letter-spacing:var(--head-ls);color:var(--title);text-decoration:none;transition:color .2s}
+.next a span{display:inline-block;transition:transform .3s var(--ease)}
+.next a:hover{color:var(--accent)}
+.next a:hover span{transform:translateX(6px)}
+</style>
+</main>
+</div>
+
+<style is:inline>
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;padding:32px clamp(20px,3vw,46px) 40px;font-size:15px;letter-spacing:-0.02em;color:var(--ink)}
+.foot nav{display:flex;gap:40px}
+.foot a{color:var(--ink);text-decoration:none}
+@media (max-width:1000px){.foot{padding:32px 24px 40px}}
+@media (max-width:560px){.foot nav{gap:24px}}
+</style>
+<footer class="foot">
+  <span>Martín Gioia Navarro · 2026</span>
+  <nav aria-label="Contacto"><a href="https://www.linkedin.com/in/martingioia/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:martingioia1@gmail.com">Email</a><a href="#">CV</a></nav>
+</footer>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline>
+{
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else items.forEach(el => el.classList.add('in'));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    try {
+      lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true });
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    } catch (e) { lenis = null; }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', ev => {
+    const id = a.getAttribute('href').slice(1);
+    const target = id === 'top' ? document.body : document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    if (lenis) lenis.scrollTo(id === 'top' ? 0 : target, { offset: -72, duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4) });
+    else window.scrollTo({ top: id === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY - 72, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  // ---- Barra de progreso ----
+  const pbLine = document.querySelector('.pb .line');
+  const pbUpdate = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    pbLine.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  };
+  let pbTick = 0;
+  window.addEventListener('scroll', () => { cancelAnimationFrame(pbTick); pbTick = requestAnimationFrame(pbUpdate); }, { passive: true });
+  window.addEventListener('resize', pbUpdate);
+  pbUpdate();
+  document.querySelectorAll('.pb a.rl, .foot a').forEach(a => {
+    const t = a.textContent;
+    const r = document.createElement('span'); r.className = 'roll';
+    const i = document.createElement('span'); i.textContent = t; i.dataset.t = t;
+    r.appendChild(i); a.textContent = ''; a.appendChild(r); a.setAttribute('aria-label', t);
+  });
+  // ---- Índice activo ----
+  const tocLinks = [...document.querySelectorAll('.toc a')];
+  const tocSecs = tocLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  let tocLast = '';
+  const tocPick = () => {
+    const y = window.innerHeight * 0.35;
+    let cur = tocSecs[0] ? tocSecs[0].id : '';
+    for (const s of tocSecs) if (s.getBoundingClientRect().top <= y) cur = s.id;
+    if (cur === tocLast) return;
+    tocLast = cur;
+    tocLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+    const on = tocLinks.find(a => a.classList.contains('on'));
+    const tocEl = document.querySelector('.toc');
+    if (on && tocEl && window.innerWidth <= 1000) tocEl.scrollTo({ left: Math.max(0, on.offsetLeft - 24), behavior: reduce ? 'auto' : 'smooth' });
+  };
+  let tocTick = 0;
+  window.addEventListener('scroll', () => { cancelAnimationFrame(tocTick); tocTick = requestAnimationFrame(tocPick); }, { passive: true });
+  window.addEventListener('resize', tocPick);
+  tocPick();
+}
+</script>
+<script is:inline>{
+  // UI Kit: se arma al entrar en pantalla; un clic la vuelve a reproducir
+  const kit = document.querySelector('.uik');
+  if (kit) {
+    const play = () => { kit.classList.remove('play'); void kit.offsetWidth; kit.classList.add('play'); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { play(); io.disconnect(); } }), { threshold: .45 });
+      io.observe(kit);
+    } else play();
+  }
+}</script>
+</body>
+</html>
