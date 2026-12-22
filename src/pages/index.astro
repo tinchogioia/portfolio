@@ -31,9 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.6 var(--sans
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{width:min(960px,100% - 48px);margin:0 auto}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -333,7 +331,7 @@ h1,h2,h3,.case>p{text-wrap:balance}
 
 </style>
 <section class="grid" aria-label="Casos de estudio">
-  <a class="case rv" href="/casos/plataforma/">
+  <a class="case" href="/casos/plataforma/">
     <div class="thumb tbx"><div class="tb tb-collab" aria-hidden="true"><div class="ra">
   <div class="ra-win">
     <span class="ra-top"><u></u></span>
@@ -348,20 +346,20 @@ h1,h2,h3,.case>p{text-wrap:balance}
 </div></div></div>
     <p>Repensando la experiencia de una plataforma de infraestructura</p>
   </a>
-  <a class="case rv" style="--i:1" href="/casos/vsr/">
+  <a class="case" href="/casos/vsr/">
     <div class="thumb tbx"><div class="tb tb-vsr" aria-hidden="true">
   <span class="ly rz" style="--z:1.6"><i class="sc-bar"><u></u><u></u><u></u></i><span class="rz-view"><img class="rz-d" src="img/tb/vsr-desk.jpg" alt=""><img class="rz-m" src="img/tb/vsr-mob.jpg" alt=""></span></span>
 </div></div>
     <p>Una experiencia digital pensada para cada pantalla</p>
   </a>
-  <a class="case rv" href="/casos/romero-service/">
+  <a class="case" href="/casos/romero-service/">
     <div class="thumb tbx"><div class="tb tb-rom" aria-hidden="true">
   <span class="ly sc-br" style="--z:1"><i class="sc-bar"><u></u><u></u><u></u></i><span class="sc-view"><img class="sc-img" src="img/tb/rom-page.jpg" alt=""></span></span>
   <span class="ly tbr-wa" style="--z:3"><img src="img/tb/rom-wa.png" alt=""></span>
 </div></div>
     <p>Impulsando la conversión a través de una mejor experiencia web</p>
   </a>
-  <a class="case rv" style="--i:1" href="/casos/mypocket/">
+  <a class="case" href="/casos/mypocket/">
     <div class="thumb tbx"><div class="tb tb-mp" aria-hidden="true">
   <i class="tbm-arc a1"></i><i class="tbm-arc a2"></i>
   <span class="ly mf-ph" style="--z:1.6"><span class="mf-scr">
@@ -439,14 +437,6 @@ a:hover .roll>span,a:focus-visible .roll>span{transform:translateY(-50%)}
     r.appendChild(i); a.textContent = ''; a.appendChild(r); a.setAttribute('aria-label', t);
   });
   document.querySelectorAll('[data-ui]').forEach(el => { const v = views[el.dataset.ui]; if (v) { el.innerHTML = v(); el.setAttribute('aria-hidden', 'true'); } });
-  const items = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-    items.forEach(el => io.observe(el));
-  } else items.forEach(el => el.classList.add('in'));
-
   // ---- Cursor: un puntito (solo con mouse) ----
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const dot = document.createElement('div'); dot.className = 'dot out'; dot.setAttribute('aria-hidden', 'true');
