@@ -25,5 +25,5 @@ Las imágenes de cada página están en `public/` con la misma ruta (por ejemplo
 
 ## Pendientes
 
-- **CV:** copiar el PDF a `public/cv.pdf` y cambiar `href="#"` del link "CV" por `href="/cv.pdf"` en las seis páginas.
+- **CV:** está en `public/CV-MartinGioiaNavarro-UXDesigner.pdf`. Para actualizarlo, reemplazá ese archivo con el mismo nombre.
 - **Dominio:** cambiar `site` en `astro.config.mjs` (y las URLs de `og:url` / `canonical`) cuando esté elegido.
